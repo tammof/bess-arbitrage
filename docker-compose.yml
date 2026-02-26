@@ -1,0 +1,14 @@
+services:
+  bess-app:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - ENTSOE_API_KEY=033c1e00-14de-4c1a-ba5f-d1a4229414d3
+      - BESS_CACHE_DIR=/app/bess_arbitrage/data/cache
+    volumes:
+      - cache-data:/app/bess_arbitrage/data/cache
+    restart: unless-stopped
+
+volumes:
+  cache-data:

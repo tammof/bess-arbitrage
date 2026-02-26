@@ -1,0 +1,28 @@
+[project]
+name = "bess-arbitrage"
+version = "0.1.0"
+description = "Realistic battery storage Day-Ahead arbitrage revenue estimator"
+requires-python = ">=3.10"
+dependencies = [
+    "entsoe-py>=0.6.0",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "cvxpy>=1.4",
+    "pyarrow>=14.0",
+    "python-dotenv>=1.0",
+    "rich>=13.0",
+    "openpyxl>=3.1",
+    "pyomo>=6.6",
+]
+
+[project.optional-dependencies]
+charts = ["matplotlib>=3.8"]
+gui = ["streamlit>=1.30", "plotly>=5.18"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+bess-arbitrage = "bess_arbitrage.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
